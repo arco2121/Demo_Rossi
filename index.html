@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITIS Alessandro Rossi — Vicenza</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+
+<script>
+  // Configurazione Tailwind per supportare i font e i colori custom
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Space Grotesk', 'sans-serif'],
+          display: ['Outfit', 'sans-serif'],
+        },
+      },
+    },
+    // Questo è fondamentale per far capire a Tailwind di non rimuovere le classi DaisyUI
+    daisyui: {
+      themes: ["light", "dark"],
+    },
+  }
+</script>
+
+<style type="text/css">
+  /* Invece di @theme di v4, usiamo CSS standard per i font */
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    @apply bg-base-100 text-base-content;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', sans-serif;
+  }
+  
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fu  { animation: fadeUp 0.65s ease both; }
+  .d1  { animation-delay: 0.05s; }
+  .d2  { animation-delay: 0.15s; }
+  .d3  { animation-delay: 0.25s; }
+  .d4  { animation-delay: 0.38s; }
+  .d5  { animation-delay: 0.52s; }
+</style>
+</head>
+<body>
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-base-100/80 backdrop-blur-xl border-b border-base-200">
+  <div class="navbar max-w-7xl mx-auto px-5 sm:px-8 h-16">
+    <div class="navbar-start">
+      <a href="#" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shrink-0 text-white">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+            <rect x="3" y="4" width="6" height="12" rx="1.5" fill="currentColor" opacity="0.9"/>
+            <rect x="11" y="4" width="6" height="7" rx="1.5" fill="currentColor" opacity="0.6"/>
+            <rect x="11" y="13" width="6" height="3" rx="1.5" fill="currentColor" opacity="0.9"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display font-bold text-sm leading-tight">ITIS A. Rossi</div>
+          <div class="text-[0.65rem] text-base-content/60 tracking-wider">Vicenza · dal 1878</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="navbar-end hidden md:flex items-center gap-1 w-full">
+      <ul class="menu menu-horizontal px-1 gap-1 text-base-content/70 text-sm font-medium">
+        <li><a href="#istituto" class="rounded-full hover:bg-base-200 hover:text-base-content">L'Istituto</a></li>
+        <li><a href="#indirizzi" class="rounded-full hover:bg-base-200 hover:text-base-content">Indirizzi</a></li>
+        <li><a href="#news" class="rounded-full hover:bg-base-200 hover:text-base-content">Notizie</a></li>
+        <li><a href="#orientamento" class="rounded-full hover:bg-base-200 hover:text-base-content">Orientamento</a></li>
+        <li><a href="#contatti" class="rounded-full hover:bg-base-200 hover:text-base-content">Contatti</a></li>
+      </ul>
+      <div class="w-px h-5 bg-base-300 mx-2"></div>
+      <a href="https://www.itisrossi.edu.it" target="_blank" class="btn btn-outline btn-sm rounded-full border-base-300 hover:bg-base-200 hover:border-base-400 text-base-content">Accedi</a>
+      
+      <button class="themeBtn btn btn-ghost btn-sm btn-circle ml-2 text-base-content/70 hover:text-base-content hover:bg-base-200">
+        <svg class="moonIcon hidden w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="sunIcon hidden w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+
+    <div class="navbar-end flex md:hidden gap-2">
+      <button class="themeBtn btn btn-ghost btn-sm btn-circle text-base-content/70 hover:bg-base-200">
+        <svg class="moonIcon hidden w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="sunIcon hidden w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg>
+      </button>
+      <div class="dropdown dropdown-end">
+        <div tabindex="0" role="button" class="btn btn-ghost btn-sm btn-circle text-base-content/70 hover:bg-base-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </div>
+        <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-3 shadow-xl bg-base-200 rounded-3xl w-56 border border-base-300 gap-1">
+          <li><a href="#istituto" class="rounded-full">L'Istituto</a></li>
+          <li><a href="#indirizzi" class="rounded-full">Indirizzi</a></li>
+          <li><a href="#news" class="rounded-full">Notizie</a></li>
+          <li><a href="#orientamento" class="rounded-full">Orientamento</a></li>
+          <li><a href="#contatti" class="rounded-full">Contatti</a></li>
+          <div class="divider my-0"></div>
+          <li><a href="https://www.itisrossi.edu.it" target="_blank" class="rounded-full text-primary font-medium">Accedi</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="relative min-h-screen flex items-center pt-16 bg-base-100 overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_60%_-10%,_var(--color-primary)_0%,_transparent_65%)] opacity-5"></div>
+
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-24 w-full relative z-10">
+    <div class="max-w-2xl">
+      <div class="badge badge-primary badge-outline badge-lg rounded-full mb-7 fu d1 text-xs font-bold uppercase tracking-widest gap-2 py-3 px-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+        Istituto Tecnico Industriale
+      </div>
+      <h1 class="font-display font-black text-5xl sm:text-6xl lg:text-7xl leading-tight mb-7 fu d2">
+        Dove la tecnica<br>
+        diventa <span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-primary">futuro</span>
+      </h1>
+      <p class="text-lg text-base-content/70 leading-relaxed max-w-lg mb-10 fu d3">
+        Dal 1878, l'ITIS Alessandro Rossi prepara tecnici attraverso laboratori avanzati,
+        collaborazioni con le imprese del territorio e una didattica orientata al fare.
+      </p>
+      <div class="flex flex-wrap gap-4 fu d4">
+        <a href="#indirizzi" class="btn btn-primary rounded-full px-8 border-none bg-gradient-to-r from-primary to-secondary hover:scale-105 transition-transform text-white">
+          Scopri gli indirizzi
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <a href="#orientamento" class="btn btn-outline rounded-full px-8 border-base-300 hover:bg-base-200 hover:border-base-400 text-base-content">
+          Orientamento
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-12 mt-20 border-t border-base-200 fu d5">
+      <div>
+        <div class="font-display font-black text-4xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-br from-secondary to-primary">1878</div>
+        <div class="mt-2 text-sm text-base-content/60 font-medium">Anno di fondazione</div>
+      </div>
+      <div>
+        <div class="font-display font-black text-4xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-br from-secondary to-primary">1140</div>
+        <div class="mt-2 text-sm text-base-content/60 font-medium">Studenti iscritti</div>
+      </div>
+      <div>
+        <div class="font-display font-black text-4xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-br from-secondary to-primary">52</div>
+        <div class="mt-2 text-sm text-base-content/60 font-medium">Classi attive</div>
+      </div>
+      <div>
+        <div class="font-display font-black text-4xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-br from-secondary to-primary">5</div>
+        <div class="mt-2 text-sm text-base-content/60 font-medium">Indirizzi di studio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="istituto" class="py-24 bg-base-200/50">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+      <div>
+        <div class="text-xs font-bold tracking-widest uppercase text-primary mb-4">Chi siamo</div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight mb-6">
+          Una scuola tecnica<br>con 146 anni di storia
+        </h2>
+        <p class="text-base-content/70 leading-relaxed mb-5">
+          L'ITIS Alessandro Rossi è una delle scuole tecniche più antiche d'Italia.
+          Fondato nel 1878, nasce con la visione di integrare aula, officina e fabbrica
+          in un unico ambiente formativo — un modello ancora attuale.
+        </p>
+        <p class="text-base-content/70 leading-relaxed mb-8">
+          Oggi conta oltre 1140 studenti, laboratori all'avanguardia e collaborazioni con
+          le migliori imprese del territorio vicentino. I diplomati si inseriscono
+          direttamente nel mondo del lavoro o proseguono verso università e ITS Academy.
+        </p>
+        <a href="https://www.itisrossi.edu.it" target="_blank" class="btn btn-primary rounded-full px-8 text-white">Sito ufficiale</a>
+      </div>
+      
+      <div class="grid grid-cols-2 gap-4">
+        <div class="card bg-base-100 border border-base-200 rounded-3xl hover:-translate-y-1 transition-transform p-6 shadow-sm hover:shadow-md">
+          <div class="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 text-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2">Didattica laboratoriale</h3>
+          <p class="text-sm text-base-content/60 leading-relaxed">Applicazione immediata della teoria in laboratori moderni e attrezzati.</p>
+        </div>
+        
+        <div class="card bg-base-100 border border-base-200 rounded-3xl hover:-translate-y-1 transition-transform p-6 shadow-sm hover:shadow-md">
+          <div class="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 text-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2">Stage aziendali</h3>
+          <p class="text-sm text-base-content/60 leading-relaxed">PCTO con le imprese leader del territorio veneto e nazionale.</p>
+        </div>
+
+        <div class="card bg-base-100 border border-base-200 rounded-3xl hover:-translate-y-1 transition-transform p-6 shadow-sm hover:shadow-md">
+          <div class="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 text-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2">Gare e olimpiadi</h3>
+          <p class="text-sm text-base-content/60 leading-relaxed">Reply Challenges, Olimpiadi di Robotica e competizioni internazionali.</p>
+        </div>
+
+        <div class="card bg-base-100 border border-base-200 rounded-3xl hover:-translate-y-1 transition-transform p-6 shadow-sm hover:shadow-md">
+          <div class="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 text-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2">Sbocchi ampi</h3>
+          <p class="text-sm text-base-content/60 leading-relaxed">Lavoro, università, ITS Academy: i diplomati sono sempre richiesti.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="indirizzi" class="py-24 bg-base-100">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="mb-14">
+      <div class="text-xs font-bold tracking-widest uppercase text-primary mb-4">Offerta formativa</div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight">Indirizzi di studio</h2>
+    </div>
+    
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="card bg-base-200 border border-base-200 hover:border-primary/30 rounded-3xl p-7 transition-all hover:-translate-y-1">
+        <span class="badge badge-primary badge-outline badge-sm rounded-full mb-5 font-semibold">Informatica</span>
+        <h3 class="font-display font-bold text-xl mb-3">Informatica e Telecomunicazioni</h3>
+        <p class="text-sm text-base-content/70 leading-relaxed mb-6 flex-grow">Sviluppo software, reti, sistemi embedded e sicurezza informatica. Forma tecnici richiestissimi nell'IT e nell'industria 4.0.</p>
+        <div class="flex flex-wrap gap-2 mt-auto">
+          <span class="badge badge-ghost badge-sm rounded-full">Sviluppo SW</span>
+          <span class="badge badge-ghost badge-sm rounded-full">Reti</span>
+          <span class="badge badge-ghost badge-sm rounded-full">Cybersecurity</span>
+        </div>
+      </div>
+
+      <div class="card bg-base-200 border border-base-200 hover:border-primary/30 rounded-3xl p-7 transition-all hover:-translate-y-1">
+        <span class="badge badge-primary badge-outline badge-sm rounded-full mb-5 font-semibold">Elettronica</span>
+        <h3 class="font-display font-bold text-xl mb-3">Elettronica ed Elettrotecnica</h3>
+        <p class="text-sm text-base-content/70 leading-relaxed mb-6 flex-grow">Progettazione di sistemi elettronici, automazione industriale, PLC e impianti elettrici civili e industriali.</p>
+        <div class="flex flex-wrap gap-2 mt-auto">
+          <span class="badge badge-ghost badge-sm rounded-full">Automazione</span>
+          <span class="badge badge-ghost badge-sm rounded-full">PLC</span>
+          <span class="badge badge-ghost badge-sm rounded-full">Impianti</span>
+        </div>
+      </div>
+
+      <div class="card bg-base-200 border border-base-200 hover:border-primary/30 rounded-3xl p-7 transition-all hover:-translate-y-1">
+        <span class="badge badge-primary badge-outline badge-sm rounded-full mb-5 font-semibold">Meccanica</span>
+        <h3 class="font-display font-bold text-xl mb-3">Meccanica, Meccatronica ed Energia</h3>
+        <p class="text-sm text-base-content/70 leading-relaxed mb-6 flex-grow">Progettazione meccanica, CAD/CAM, robotica e sistemi energetici. Settore trainante dell'industria vicentina.</p>
+        <div class="flex flex-wrap gap-2 mt-auto">
+          <span class="badge badge-ghost badge-sm rounded-full">CAD/CAM</span>
+          <span class="badge badge-ghost badge-sm rounded-full">Robotica</span>
+          <span class="badge badge-ghost badge-sm rounded-full">Energia</span>
+        </div>
+      </div>
+
+      <div class="card bg-base-200 border border-base-200 hover:border-primary/30 rounded-3xl p-7 transition-all hover:-translate-y-1">
+        <span class="badge badge-primary badge-outline badge-sm rounded-full mb-5 font-semibold">Chimica</span>
+        <h3 class="font-display font-bold text-xl mb-3">Chimica, Materiali e Biotecnologie</h3>
+        <p class="text-sm text-base-content/70 leading-relaxed mb-6 flex-grow">Analisi chimica, scienza dei materiali e biotecnologie industriali con laboratori tra i meglio attrezzati della regione.</p>
+        <div class="flex flex-wrap gap-2 mt-auto">
+          <span class="badge badge-ghost badge-sm rounded-full">Analisi</span>
+          <span class="badge badge-ghost badge-sm rounded-full">Materiali</span>
+          <span class="badge badge-ghost badge-sm rounded-full">Biotech</span>
+        </div>
+      </div>
+
+      <div class="card bg-base-200 border border-base-200 hover:border-primary/30 rounded-3xl p-7 transition-all hover:-translate-y-1">
+        <span class="badge badge-primary badge-outline badge-sm rounded-full mb-5 font-semibold">Serale</span>
+        <h3 class="font-display font-bold text-xl mb-3">Corso Serale</h3>
+        <p class="text-sm text-base-content/70 leading-relaxed mb-6 flex-grow">Attivo dal 1965 per lavoratori e adulti: orari flessibili, riconoscimento dei crediti formativi e professionali già acquisiti.</p>
+        <div class="flex flex-wrap gap-2 mt-auto">
+          <span class="badge badge-ghost badge-sm rounded-full">Per adulti</span>
+          <span class="badge badge-ghost badge-sm rounded-full">Flessibile</span>
+          <span class="badge badge-ghost badge-sm rounded-full">Dal 1965</span>
+        </div>
+      </div>
+
+      <div class="card bg-gradient-to-br from-indigo-900 to-primary text-white rounded-3xl p-7 flex flex-col justify-between border-none">
+        <div>
+          <h3 class="font-display font-bold text-xl mb-3">Non sai quale indirizzo fa per te?</h3>
+          <p class="text-sm text-white/80 leading-relaxed mb-6">Partecipa a un open day o scarica il volantino per trovare il percorso giusto.</p>
+        </div>
+        <a href="#orientamento" class="btn bg-white text-primary hover:bg-base-200 border-none rounded-full w-fit">
+          Orientamento
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news" class="py-24 bg-base-200/50">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-14 gap-4">
+      <div>
+        <div class="text-xs font-bold tracking-widest uppercase text-primary mb-4">Aggiornamenti</div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight">Ultime notizie</h2>
+      </div>
+      <a href="https://www.itisrossi.edu.it/notizie" target="_blank" class="btn btn-outline rounded-full text-base-content border-base-300 hover:bg-base-300">Tutte le notizie</a>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-5">
+      <div class="card bg-base-100 border border-base-200 rounded-3xl lg:col-span-3 p-8 transition-transform hover:-translate-y-1 cursor-pointer">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="badge badge-primary badge-outline badge-sm rounded-full font-semibold">Evento</span>
+          <span class="text-xs text-base-content/50 font-medium">17 Aprile 2026</span>
+        </div>
+        <h3 class="font-display font-bold text-2xl leading-snug mb-4">NextGen Tech Day — Camera di Commercio di Vicenza</h3>
+        <p class="text-base-content/70 leading-relaxed text-sm">
+          Le tre classi terze dell'indirizzo informatico hanno aderito alla proposta della Camera di
+          Commercio di Vicenza, partecipando a una giornata di immersione nelle tecnologie emergenti
+          e nell'innovazione imprenditoriale del territorio.
+        </p>
+      </div>
+
+      <div class="lg:col-span-2 flex flex-col gap-4">
+        <div class="card bg-base-100 border-l-4 border-l-primary border-t border-r border-b border-base-200 rounded-3xl p-5 hover:bg-base-200/50 transition-colors cursor-pointer">
+          <div class="text-xs text-base-content/50 font-medium mb-2">16 Aprile 2026</div>
+          <h4 class="font-display font-bold text-lg leading-snug mb-2">Reply Challenges 2026 — Triennio Informatica</h4>
+          <p class="text-sm text-base-content/70 leading-relaxed">Gara internazionale a squadre con circa 50 scuole superiori di tutto il mondo.</p>
+        </div>
+        <div class="card bg-base-100 border-l-4 border-l-primary border-t border-r border-b border-base-200 rounded-3xl p-5 hover:bg-base-200/50 transition-colors cursor-pointer">
+          <div class="text-xs text-base-content/50 font-medium mb-2">Iscrizioni 2025/26</div>
+          <h4 class="font-display font-bold text-lg leading-snug mb-2">Open Day — Scopri gli indirizzi del Rossi</h4>
+          <p class="text-sm text-base-content/70 leading-relaxed">Sei uno studente di terza media? Vieni a conoscere la scuola da vicino.</p>
+        </div>
+        <div class="card bg-base-100 border-l-4 border-l-primary border-t border-r border-b border-base-200 rounded-3xl p-5 hover:bg-base-200/50 transition-colors cursor-pointer">
+          <div class="text-xs text-base-content/50 font-medium mb-2">Risultati</div>
+          <h4 class="font-display font-bold text-lg leading-snug mb-2">Campionati Italiani di Robotica</h4>
+          <p class="text-sm text-base-content/70 leading-relaxed">Il team ITIS Rossi tra i migliori in Italia nelle competizioni nazionali.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="orientamento" class="py-24 bg-base-100">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid lg:grid-cols-2 gap-14 items-start">
+      <div>
+        <div class="text-xs font-bold tracking-widest uppercase text-primary mb-4">Sei alle medie o vuoi riprendere gli studi?</div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight mb-6">
+          Scegli il percorso<br>giusto per te
+        </h2>
+        <p class="text-base-content/70 leading-relaxed mb-8">
+          Partecipa a un open day, scarica il materiale o contatta la segreteria.
+          Ogni studente è diverso — troviamo insieme il percorso più adatto.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="https://www.itisrossi.edu.it/orientamento" target="_blank" class="btn btn-primary rounded-full px-8 text-white">Orientamento in entrata</a>
+          <a href="https://www.itisrossi.edu.it/orientamento-in-uscita" target="_blank" class="btn btn-outline rounded-full px-8 text-base-content border-base-300">Dopo il diploma</a>
+        </div>
+      </div>
+      
+      <div class="flex flex-col gap-4">
+        <div class="card bg-base-200/50 border border-base-200 rounded-3xl p-6 flex flex-row gap-5 items-start">
+          <div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0 text-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-lg mb-1">Open Day</h4>
+            <p class="text-sm text-base-content/70 leading-relaxed">Visita la scuola, conosci i laboratori e incontra docenti e studenti. Appuntamenti a novembre, dicembre e gennaio.</p>
+          </div>
+        </div>
+
+        <div class="card bg-base-200/50 border border-base-200 rounded-3xl p-6 flex flex-row gap-5 items-start">
+          <div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0 text-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-lg mb-1">Volantino Orientamento</h4>
+            <p class="text-sm text-base-content/70 leading-relaxed">Quadri orari, caratteristiche di ogni indirizzo e sbocchi professionali. Scaricalo e portalo a casa.</p>
+          </div>
+        </div>
+
+        <div class="card bg-base-200/50 border border-base-200 rounded-3xl p-6 flex flex-row gap-5 items-start">
+          <div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0 text-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-lg mb-1">Corso Serale</h4>
+            <p class="text-sm text-base-content/70 leading-relaxed">Per adulti: 22/23 ore settimanali con riconoscimento dei crediti formativi e professionali già acquisiti.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-14 bg-base-200/50 border-t border-b border-base-200">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="text-xs font-bold tracking-widest uppercase text-primary mb-6 text-center sm:text-left">Accesso rapido</div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <a href="https://www.itisrossi.edu.it/registro-elettronico" target="_blank" class="btn btn-outline border-base-300 hover:bg-base-300 text-base-content font-medium rounded-2xl w-full h-auto py-4">Registro elettronico</a>
+      <a href="https://www.itisrossi.edu.it/circolari" target="_blank" class="btn btn-outline border-base-300 hover:bg-base-300 text-base-content font-medium rounded-2xl w-full h-auto py-4">Circolari</a>
+      <a href="https://www.itisrossi.edu.it/orario-lezioni" target="_blank" class="btn btn-outline border-base-300 hover:bg-base-300 text-base-content font-medium rounded-2xl w-full h-auto py-4">Orario lezioni</a>
+      <a href="https://www.itisrossi.edu.it/modulistica" target="_blank" class="btn btn-outline border-base-300 hover:bg-base-300 text-base-content font-medium rounded-2xl w-full h-auto py-4">Modulistica</a>
+      <a href="https://www.itisrossi.edu.it/pof" target="_blank" class="btn btn-outline border-base-300 hover:bg-base-300 text-base-content font-medium rounded-2xl w-full h-auto py-4">PTOF</a>
+      <a href="https://www.itisrossi.edu.it/amministrazione-trasparente" target="_blank" class="btn btn-outline border-base-300 hover:bg-base-300 text-base-content font-medium rounded-2xl w-full h-auto py-4 flex-col text-xs sm:text-sm">Amm. Trasparente</a>
+    </div>
+  </div>
+</section>
+
+<section id="contatti" class="py-24 bg-base-100">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="mb-14">
+      <div class="text-xs font-bold tracking-widest uppercase text-primary mb-4">Dove siamo</div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight">Contatti e sede</h2>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-5">
+      <div class="card bg-base-200 border border-base-200 rounded-3xl p-8">
+        <div class="text-xs font-bold tracking-widest uppercase text-primary mb-3">Indirizzo</div>
+        <p class="text-base-content/80 leading-loose">Via Legione Gallieno, 52<br>36100 Vicenza (VI)</p>
+      </div>
+      <div class="card bg-base-200 border border-base-200 rounded-3xl p-8">
+        <div class="text-xs font-bold tracking-widest uppercase text-primary mb-3">Telefono</div>
+        <p class="text-base-content/80 leading-loose">
+          Tel: <a href="tel:0444500566" class="text-secondary hover:underline font-medium">0444 500566</a><br>
+          Fax: 0444 501808
+        </p>
+      </div>
+      <div class="card bg-base-200 border border-base-200 rounded-3xl p-8">
+        <div class="text-xs font-bold tracking-widest uppercase text-primary mb-3">Email</div>
+        <p class="text-base-content/80 leading-loose break-all">
+          <a href="mailto:VITF02000X@istruzione.it" class="text-secondary hover:underline font-medium">VITF02000X@istruzione.it</a><br>
+          <a href="mailto:vitf02000x@pec.istruzione.it" class="text-base-content/60 text-sm hover:text-base-content">vitf02000x@pec.istruzione.it</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-base-200 border-t border-base-300">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16">
+    <div class="footer text-base-content grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <aside>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shrink-0 text-white">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none">
+              <rect x="3" y="4" width="6" height="12" rx="1.5" fill="currentColor" opacity="0.9"/>
+              <rect x="11" y="4" width="6" height="7" rx="1.5" fill="currentColor" opacity="0.6"/>
+              <rect x="11" y="13" width="6" height="3" rx="1.5" fill="currentColor" opacity="0.9"/>
+            </svg>
+          </div>
+          <span class="font-display font-bold text-lg">ITIS A. Rossi</span>
+        </div>
+        <p class="text-sm text-base-content/70 leading-relaxed">
+          Istituto Tecnico Industriale Statale.<br>Vicenza — Dal 1878.
+        </p>
+        <p class="text-xs text-base-content/50 mt-2">
+          Dirigente: Alberto Frizzo<br>Cod. mec.: VITF02000X
+        </p>
+      </aside> 
+      <nav>
+        <h6 class="footer-title text-base-content/50 uppercase tracking-widest text-xs">Istituto</h6> 
+        <a class="link link-hover text-base-content/70 hover:text-base-content">Chi siamo</a>
+        <a class="link link-hover text-base-content/70 hover:text-base-content">Storia</a>
+        <a class="link link-hover text-base-content/70 hover:text-base-content">Dirigenza</a>
+        <a class="link link-hover text-base-content/70 hover:text-base-content">PTOF</a>
+      </nav> 
+      <nav>
+        <h6 class="footer-title text-base-content/50 uppercase tracking-widest text-xs">Studenti</h6> 
+        <a class="link link-hover text-base-content/70 hover:text-base-content">Registro elettronico</a>
+        <a class="link link-hover text-base-content/70 hover:text-base-content">Orario lezioni</a>
+        <a class="link link-hover text-base-content/70 hover:text-base-content">Circolari</a>
+        <a class="link link-hover text-base-content/70 hover:text-base-content">Stage e PCTO</a>
+      </nav> 
+      <nav>
+        <h6 class="footer-title text-base-content/50 uppercase tracking-widest text-xs">Trasparenza</h6> 
+        <a class="link link-hover text-base-content/70 hover:text-base-content">Amm. trasparente</a>
+        <a class="link link-hover text-base-content/70 hover:text-base-content">Privacy</a>
+        <a class="link link-hover text-base-content/70 hover:text-base-content">Cookie Policy</a>
+        <a class="link link-hover text-base-content/70 hover:text-base-content">Accessibilità</a>
+      </nav>
+    </div>
+    
+    <div class="divider border-base-300 mt-10 mb-6"></div>
+    
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-base-content/50">
+      <p>© 2026 ITIS Alessandro Rossi — Via Legione Gallieno 52, Vicenza</p>
+      <p class="opacity-60">Replica moderna non ufficiale ripulita con Tailwind</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Logica per il toggle del tema unificata per evitare ridondanze
+  const html = document.documentElement;
+  const themeBtns = document.querySelectorAll('.themeBtn');
+  const moonIcons = document.querySelectorAll('.moonIcon');
+  const sunIcons = document.querySelectorAll('.sunIcon');
+
+  function initTheme() {
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    updateIcons(isDark);
+  }
+
+  function toggleTheme() {
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    const newTheme = isDark ? 'light' : 'dark';
+    html.setAttribute('data-theme', newTheme);
+    updateIcons(!isDark);
+  }
+
+  function updateIcons(isDark) {
+    moonIcons.forEach(icon => isDark ? icon.classList.remove('hidden') : icon.classList.add('hidden'));
+    sunIcons.forEach(icon => isDark ? icon.classList.add('hidden') : icon.classList.remove('hidden'));
+  }
+
+  themeBtns.forEach(btn => btn.addEventListener('click', toggleTheme));
+  initTheme();
+</script>
+</body>
+</html>
